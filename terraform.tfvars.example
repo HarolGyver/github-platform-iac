@@ -1,0 +1,24 @@
+# Copy to terraform.tfvars (gitignored) and fill with your real repositories.
+# Never commit real repository inventories, private repo names, or live IDs in public repos.
+
+github_owner = "your-github-username"
+
+repositories = {
+  "example-public-api" = {
+    description            = "Public backend API service managed by Governance as Code"
+    visibility             = "public"
+    required_status_checks = ["CI / Validate & Test"]
+  }
+
+  "example-iac-platform" = {
+    description            = "Infrastructure as Code platform repository"
+    visibility             = "public"
+    required_status_checks = ["Terraform Validate & Security Checks"]
+  }
+
+  "example-private-service" = {
+    description    = "Private repository (enable_ruleset requires GitHub Pro on personal accounts)"
+    visibility     = "private"
+    enable_ruleset = false
+  }
+}

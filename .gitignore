@@ -1,0 +1,37 @@
+# Local-only AI preferences (`.context/` is tracked in Git for cross-machine sync)
+.superpowers/
+CLAUDE.local.md
+
+# Secrets, credentials, and environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+
+# Terraform state, caches, generated imports, and sensitive variables
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+imports.tf
+!imports.tf.example
+*.tfvars
+!*.tfvars.example
+*.tfplan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*~

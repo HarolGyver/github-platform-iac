@@ -1,0 +1,18 @@
+# Copy to imports.tf (gitignored) when adopting existing GitHub resources without recreation.
+# Generate locally with: python3 scripts/generate_imports.py --owner <your-github-username>
+# Ruleset ID format: "<repository_name>:<ruleset_id>"
+
+import {
+  to = module.repository["example-public-api"].github_repository.this
+  id = "example-public-api"
+}
+
+import {
+  to = module.repository["example-public-api"].github_repository_vulnerability_alerts.this
+  id = "example-public-api"
+}
+
+import {
+  to = module.repository["example-public-api"].github_repository_ruleset.default_branch[0]
+  id = "example-public-api:12345678"
+}
